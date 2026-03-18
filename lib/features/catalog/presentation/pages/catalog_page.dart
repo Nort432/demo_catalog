@@ -48,10 +48,23 @@ class _CatalogView extends StatelessWidget {
               final item = provider.items[index];
               return CatalogItemTile(
                 item: item,
+                onFavoriteTap: () async {
+                  final isSuccess = await provider.toggleFavorite(item.id);
+                  if (!isSuccess && context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Could not update favorite state.'),
+                      ),
+                    );
+                  }
+                },
                 onTap: () {
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) => CatalogDetailsPage(item: item),
+                      builder: (_) => ChangeNotifierProvider.value(
+                        value: provider,
+                        child: CatalogDetailsPage(itemId: item.id),
+                      ),
                     ),
                   );
                 },

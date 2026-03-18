@@ -6,10 +6,12 @@ class CatalogItemTile extends StatelessWidget {
     super.key,
     required this.item,
     required this.onTap,
+    required this.onFavoriteTap,
   });
 
   final CatalogModel item;
   final VoidCallback onTap;
+  final VoidCallback onFavoriteTap;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +55,13 @@ class CatalogItemTile extends StatelessWidget {
                       '${item.category} • \$${item.price.toStringAsFixed(2)}',
                     ),
                   ],
+                ),
+              ),
+              IconButton(
+                onPressed: onFavoriteTap,
+                icon: Icon(
+                  item.isFavorite ? Icons.favorite : Icons.favorite_border,
+                  color: item.isFavorite ? Colors.red : null,
                 ),
               ),
               const Icon(Icons.chevron_right),

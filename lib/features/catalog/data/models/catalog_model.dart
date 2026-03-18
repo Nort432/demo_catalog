@@ -5,6 +5,7 @@ class CatalogModel {
     required this.description,
     required this.category,
     required this.categoryImageAsset,
+    required this.isFavorite,
     required this.price,
     required this.rating,
     required this.discount,
@@ -15,6 +16,7 @@ class CatalogModel {
   final String description;
   final String category;
   final String categoryImageAsset;
+  final bool isFavorite;
   final double price;
   final double rating;
   final int? discount;
@@ -28,9 +30,26 @@ class CatalogModel {
       description: json['description']?.toString() ?? '',
       category: category,
       categoryImageAsset: _parseCategoryImageAsset(category),
+      isFavorite: false,
       price: _asDouble(json['price']),
       rating: _asDouble(json['rating']),
       discount: _asNullableInt(json['discount']),
+    );
+  }
+
+  CatalogModel copyWith({
+    bool? isFavorite,
+  }) {
+    return CatalogModel(
+      id: id,
+      name: name,
+      description: description,
+      category: category,
+      categoryImageAsset: categoryImageAsset,
+      isFavorite: isFavorite ?? this.isFavorite,
+      price: price,
+      rating: rating,
+      discount: discount,
     );
   }
 

@@ -28,4 +28,42 @@ class CatalogProvider extends ChangeNotifier {
     isLoading = false;
     notifyListeners();
   }
+
+  CatalogModel? findItemById(int id) {
+    final index = items.indexWhere((item) => item.id == id);
+    if (index == -1) {
+      return null;
+    }
+    return items[index];
+  }
+
+  Future<bool> toggleFavorite(int itemId) async {
+    final index = items.indexWhere((item) => item.id == itemId);
+    if (index == -1) {
+      return false;
+    }
+
+    final currentItem = items[index];
+    final nextFavoriteValue = !currentItem.isFavorite;
+
+    final updatedItems = List<CatalogModel>.from(items);
+    updatedItems[index] = currentItem.copyWith(isFavorite: nextFavoriteValue);
+    items = updatedItems;
+    notifyListeners();
+
+    final result = await repository.setFavorite(
+      itemId: itemId,
+      isFavorite: nextFavoriteValue,
+    );
+
+    if (result.isFailure) {
+      final rollbackItems = List<CatalogModel>.from(items);
+      rollbackItems[index] = currentItem;
+      items = rollbackItems;
+      notifyListeners();
+      return false;
+    }
+
+    return true;
+  }
 }
