@@ -1,5 +1,7 @@
 import 'package:demo_catalog/features/catalog/domain/repositories/catalog_repository.dart';
+import 'package:demo_catalog/features/catalog/presentation/pages/catalog_details_page.dart';
 import 'package:demo_catalog/features/catalog/presentation/providers/catalog_provider.dart';
+import 'package:demo_catalog/features/catalog/presentation/widgets/catalog_item_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -25,51 +27,64 @@ class _CatalogView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Catalog')),
       body: Consumer<CatalogProvider>(
-        builder: (context, notifier, _) {
-          if (notifier.isLoading) {
+        builder: (context, provider, _) {
+          if (provider.isLoading) {
             return const Center(child: CircularProgressIndicator());
           }
 
-          if (notifier.errorMessage != null) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(notifier.errorMessage!, textAlign: TextAlign.center),
-                    const SizedBox(height: 12),
-                    FilledButton(
-                      onPressed: notifier.loadItems,
-                      child: const Text('Retry'),
-                    ),
-                  ],
-                ),
-              ),
-            );
+          if (provider.errorMessage != null) {
+            return _CatalogErrorState(message: provider.errorMessage!);
           }
 
-          if (notifier.items.isEmpty) {
+          if (provider.items.isEmpty) {
             return const Center(child: Text('No items found.'));
           }
 
           return ListView.separated(
             padding: const EdgeInsets.all(16),
-            itemCount: notifier.items.length,
+            itemCount: provider.items.length,
             separatorBuilder: (context, index) => const SizedBox(height: 10),
             itemBuilder: (context, index) {
-              final item = notifier.items[index];
-              return Card(
-                child: ListTile(
-                  contentPadding: const EdgeInsets.all(12),
-                  title: Text(item.name),
-                  subtitle: Text(item.category),
-                  trailing: const Icon(Icons.chevron_right),
-                ),
+              final item = provider.items[index];
+              return CatalogItemTile(
+                item: item,
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => CatalogDetailsPage(item: item),
+                    ),
+                  );
+                },
               );
             },
           );
         },
+      ),
+    );
+  }
+}
+
+class _CatalogErrorState extends StatelessWidget {
+  const _CatalogErrorState({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(message, textAlign: TextAlign.center),
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Назад'),
+            ),
+          ],
+        ),
       ),
     );
   }

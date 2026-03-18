@@ -25,11 +25,24 @@ class DataResult<T> {
 
   static String _mapErrorMessage(Object error) {
     if (error is DioException) {
-      final statusCode = error.response?.statusCode;
-      if (statusCode != null && statusCode >= 500) {
-        return 'Server error. Please try again later.';
+      if (error.type == DioExceptionType.connectionTimeout ||
+          error.type == DioExceptionType.sendTimeout ||
+          error.type == DioExceptionType.receiveTimeout ||
+          error.type == DioExceptionType.connectionError ||
+          error.type == DioExceptionType.badCertificate) {
+        return 'Network error. Check your internet connection.';
       }
-      return 'Network error. Check your internet connection.';
+
+      if (error.type == DioExceptionType.badResponse) {
+        final statusCode = error.response?.statusCode;
+        if (statusCode == 404) {
+          return 'Requested resource was not found (404).';
+        }
+        if (statusCode != null && statusCode >= 500) {
+          return 'Server error. Please try again later.';
+        }
+        return 'Unexpected error. Please try again.';
+      }
     }
 
     if (error is FormatException) {

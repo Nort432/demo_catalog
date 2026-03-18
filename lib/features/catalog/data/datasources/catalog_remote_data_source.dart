@@ -1,14 +1,14 @@
-import 'package:demo_catalog/core/network/api_endpoints.dart';
 import 'package:demo_catalog/features/catalog/data/models/catalog_model.dart';
 import 'package:dio/dio.dart';
 
 class CatalogRemoteDataSource {
-  const CatalogRemoteDataSource({required this.dio});
+  const CatalogRemoteDataSource({required this.dio, required this.itemsUrl});
 
   final Dio dio;
+  final String itemsUrl;
 
   Future<List<CatalogModel>> fetchItems() async {
-    final response = await dio.get(ApiEndpoints.catalogItems);
+    final response = await dio.get(itemsUrl);
     final payload = response.data;
 
     final List<dynamic> rawItems;

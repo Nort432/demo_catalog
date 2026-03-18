@@ -20,7 +20,7 @@ class CatalogProvider extends ChangeNotifier {
 
     if (result.isSuccess) {
       items = result.data ?? const <CatalogModel>[];
-    } else if (result.isFailure) {
+    } else {
       items = const <CatalogModel>[];
       errorMessage = result.errorMessage;
     }
