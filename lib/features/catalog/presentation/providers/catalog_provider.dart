@@ -16,13 +16,16 @@ class CatalogProvider extends ChangeNotifier {
     errorMessage = null;
     notifyListeners();
 
-    try {
-      items = await repository.getItems();
-    } catch (_) {
-      errorMessage = 'Could not load catalog. Please try again.';
-    } finally {
-      isLoading = false;
-      notifyListeners();
+    final result = await repository.getItems();
+
+    if (result.isSuccess) {
+      items = result.data ?? const <CatalogModel>[];
+    } else if (result.isFailure) {
+      items = const <CatalogModel>[];
+      errorMessage = result.errorMessage;
     }
+
+    isLoading = false;
+    notifyListeners();
   }
 }
