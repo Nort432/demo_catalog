@@ -1,8 +1,8 @@
 import 'package:demo_catalog/core/network/api_endpoints.dart';
 import 'package:demo_catalog/features/catalog/data/datasources/catalog_remote_data_source.dart';
+import 'package:demo_catalog/features/catalog/data/datasources/favorites_local_data_source.dart';
 import 'package:demo_catalog/features/catalog/data/repositories/catalog_repository_impl.dart';
 import 'package:demo_catalog/features/catalog/domain/repositories/catalog_repository.dart';
-import 'package:demo_catalog/features/favorites/data/datasources/favorites_local_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

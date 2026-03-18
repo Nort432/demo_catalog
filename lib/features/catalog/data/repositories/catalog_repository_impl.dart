@@ -1,7 +1,7 @@
 import 'package:demo_catalog/core/result/data_result.dart';
 import 'package:demo_catalog/features/catalog/data/datasources/catalog_remote_data_source.dart';
+import 'package:demo_catalog/features/catalog/data/datasources/favorites_local_data_source.dart';
 import 'package:demo_catalog/features/catalog/data/models/catalog_model.dart';
-import 'package:demo_catalog/features/favorites/data/datasources/favorites_local_data_source.dart';
 import 'package:demo_catalog/features/catalog/domain/repositories/catalog_repository.dart';
 
 class CatalogRepositoryImpl implements CatalogRepository {
