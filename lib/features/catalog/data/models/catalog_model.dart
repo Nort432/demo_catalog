@@ -4,6 +4,7 @@ class CatalogModel {
     required this.name,
     required this.description,
     required this.category,
+    required this.categoryImageAsset,
     required this.price,
     required this.rating,
     required this.discount,
@@ -13,20 +14,29 @@ class CatalogModel {
   final String name;
   final String description;
   final String category;
+  final String categoryImageAsset;
   final double price;
   final double rating;
   final int? discount;
 
   factory CatalogModel.fromJson(Map<String, dynamic> json) {
+    final category = json['category']?.toString().trim() ?? 'Unknown';
+
     return CatalogModel(
       id: _asInt(json['id']),
       name: json['name']?.toString() ?? 'Unnamed item',
       description: json['description']?.toString() ?? '',
-      category: json['category']?.toString() ?? 'Uncategorized',
+      category: category,
+      categoryImageAsset: _parseCategoryImageAsset(category),
       price: _asDouble(json['price']),
       rating: _asDouble(json['rating']),
       discount: _asNullableInt(json['discount']),
     );
+  }
+
+  static String _parseCategoryImageAsset(String category) {
+    final normalized = category.trim().toLowerCase().replaceAll(' ', '_');
+    return 'assets/images/$normalized.png';
   }
 
   static int _asInt(dynamic value, {int fallback = 0}) {
